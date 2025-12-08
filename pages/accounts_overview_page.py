@@ -15,10 +15,8 @@ class AccountsOverviewPage(BasePage):
     # Locators
     ACCOUNTS_OVERVIEW_LINK = (By.LINK_TEXT, "Accounts Overview")
     PAGE_TITLE = (By.CSS_SELECTOR, "h1.title")
-    ACCOUNT_TABLE = (By.ID, "accountTable")
     ACCOUNT_NUMBERS = (By.CSS_SELECTOR, "#accountTable tbody tr td:first-child a")
     ACCOUNT_BALANCES = (By.CSS_SELECTOR, "#accountTable tbody tr td:nth-child(2)")
-    TOTAL_BALANCE = (By.CSS_SELECTOR, "#accountTable tfoot tr td:nth-child(2)")
     
     @allure.step("Navigate to accounts overview")
     def navigate_to_accounts_overview(self):

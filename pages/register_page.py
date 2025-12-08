@@ -62,15 +62,6 @@ class RegisterPage(BasePage):
         logger.info("Register button is displayed")
         return True
     
-    @allure.step("Verify mandatory field: {field_name}")
-    def verify_mandatory_field(self, field_locator, field_name):
-        """Verify field is mandatory by checking required attribute"""
-        element = self.find_element(field_locator)
-        is_required = element.get_attribute("required") is not None or \
-                     element.get_attribute("aria-required") == "true"
-        logger.info(f"Field '{field_name}' mandatory check: {is_required}")
-        return is_required
-    
     @allure.step("Fill registration form")
     def fill_registration_form(self, user_data):
         """Fill all registration form fields"""

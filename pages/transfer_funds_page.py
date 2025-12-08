@@ -21,9 +21,6 @@ class TransferFundsPage(BasePage):
     TO_ACCOUNT_DROPDOWN = (By.ID, "toAccountId")
     TRANSFER_BUTTON = (By.CSS_SELECTOR, "input[value='Transfer']")
     SUCCESS_MESSAGE = (By.CSS_SELECTOR, "div#showResult h1.title")
-    TRANSFER_COMPLETE_TEXT = (By.CSS_SELECTOR, "div#showResult p")
-    # Use multiple possible error selectors
-    AMOUNT_ERROR = (By.CSS_SELECTOR, "#amount.errors, #errors, .error, span.error")
     
     @allure.step("Navigate to transfer funds page")
     def navigate_to_transfer_funds(self):
@@ -46,58 +43,6 @@ class TransferFundsPage(BasePage):
         assert is_displayed, "Transfer button is not displayed"
         logger.info("Transfer button is displayed")
         return True
-    
-    @allure.step("Verify amount field is mandatory")
-    def verify_amount_field_mandatory(self):
-        """Verify amount field shows error when empty"""
-        try:
-            # Wait for the form to be visible
-            self.wait_for_visibility((By.ID, "transferForm"))
-            
-            # Enter empty amount (just focus and blur)
-            amount_field = self.find_element(self.AMOUNT_INPUT)
-            amount_field.click()
-            amount_field.clear()
-            
-            # Click transfer button to trigger validation
-            self.click(self.TRANSFER_BUTTON)
-            
-            # Wait a moment for any client-side validation
-            self.driver.implicitly_wait(1)
-            
-            # Look for validation error - try multiple approaches
-            error_found = False
-            
-            # Check for error class on input field
-            if "error" in amount_field.get_attribute("class"):
-                logger.info("Amount field has error class")
-                error_found = True
-            
-            # Check for error messages
-            try:
-                error_div = self.find_element(self.AMOUNT_ERROR)
-                if error_div.is_displayed():
-                    error_text = error_div.text.strip()
-                    logger.info(f"Found error message: {error_text}")
-                    if error_text and any(keyword in error_text.lower() for keyword in ['required', 'empty', 'invalid']):
-                        error_found = True
-            except:
-                pass
-            
-            # Check if form submission was prevented (we should still be on transfer page)
-            if "transfer.htm" in self.driver.current_url:
-                error_found = True
-                
-            if not error_found:
-                logger.warning("No validation error detected for empty amount field")
-                return False
-                
-            return True
-            
-        except Exception as e:
-            logger.error(f"Error checking amount validation: {str(e)}")
-            logger.info("Page source: " + self.driver.page_source)
-            return False
     
     @allure.step("Transfer amount: {amount}")
     def transfer_funds(self, amount, from_account_idx=0, to_account_idx=1):

@@ -10,6 +10,7 @@ from pages.login_page import LoginPage
 from config.config import Config
 
 logger = get_logger(__name__)
+fake = Faker()
 
 
 def register_and_login_user(driver, user_data=None):
@@ -19,11 +20,6 @@ def register_and_login_user(driver, user_data=None):
     Returns the credentials on success
     """
     if user_data is None:
-        from datetime import datetime
-        import uuid
-        from faker import Faker
-        fake = Faker()
-        
         timestamp = datetime.now().strftime("%Y%m%d%H%M%S%f")[:-3]
         unique_suffix = uuid.uuid4().hex[:6]
         username = f"robo_{unique_suffix}"

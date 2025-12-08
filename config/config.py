@@ -5,7 +5,6 @@ import os
 import json
 from pathlib import Path
 import tempfile
-import os
 import time
 
 class Config:

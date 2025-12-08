@@ -19,7 +19,6 @@ class LoginPage(BasePage):
     PASSWORD_INPUT = (By.NAME, "password")
     LOGIN_BUTTON = (By.CSS_SELECTOR, "input[value='Log In']")
     LOGOUT_LINK = (By.LINK_TEXT, "Log Out")
-    ERROR_MESSAGE = (By.CSS_SELECTOR, "p.error")
     WELCOME_MESSAGE = (By.CSS_SELECTOR, "p.smallText")
     
     @allure.step("Navigate to login page")
@@ -46,9 +45,3 @@ class LoginPage(BasePage):
         assert is_logged_in, "Login failed - welcome message not displayed"
         logger.info("Login successful")
         return True
-    
-    @allure.step("Logout")
-    def logout(self):
-        """Perform logout"""
-        logger.info("Logging out")
-        self.click(self.LOGOUT_LINK)

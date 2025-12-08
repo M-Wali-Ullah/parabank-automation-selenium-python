@@ -3,13 +3,9 @@ WebDriver Factory for browser initialization
 """
 import os
 import sys
-import shutil
 from selenium import webdriver
-from selenium.webdriver.chrome.service import Service as ChromeService
-from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.service import Service as FirefoxService
 from selenium.webdriver.edge.service import Service as EdgeService
-from webdriver_manager.chrome import ChromeDriverManager
 from webdriver_manager.firefox import GeckoDriverManager
 from webdriver_manager.microsoft import EdgeChromiumDriverManager
 from config.config import Config
@@ -42,19 +38,6 @@ class DriverFactory:
             raise ValueError(f"Unsupported browser: {browser}")
     
     @staticmethod
-    def _get_chrome_version():
-        """Get the installed Chrome version"""
-        if sys.platform == "win32":
-            try:
-                import winreg
-                key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Google\Chrome\BLBeacon")
-                version, _ = winreg.QueryValueEx(key, "version")
-                return version
-            except:
-                return None
-        return None
-
-    @staticmethod
     def _get_chrome_driver():
         """Configure and return Chrome WebDriver"""
         options = webdriver.ChromeOptions()
@@ -69,18 +52,6 @@ class DriverFactory:
         options.add_experimental_option("excludeSwitches", ["enable-logging"])
         
         try:
-            # Download specific version of ChromeDriver
-            from selenium.webdriver.chrome.service import Service
-            from webdriver_manager.chrome import ChromeDriverManager
-            
-            # Create Chrome service with specific settings
-            service = Service()
-            
-            # Set up logging
-            if not os.path.exists(Config.LOGS_DIR):
-                os.makedirs(Config.LOGS_DIR)
-            service.log_file = os.path.join(Config.LOGS_DIR, "chromedriver.log")
-            
             # Create and return the driver instance
             driver = webdriver.Chrome(options=options)
             

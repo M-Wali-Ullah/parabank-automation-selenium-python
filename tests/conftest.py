@@ -242,8 +242,8 @@ def bill_payment_data():
         'state': fake.state_abbr(),
         'zip_code': fake.zipcode(),
         'phone': fake.numerify(text='###-###-####'),
-        'account_number': fake.numerify(text='##########'),
-        'amount': fake.numerify(text='###.##')
+        'account_number': fake.numerify(text='######'),
+        'amount': fake.numerify(text='###.#')
     }
 
 
